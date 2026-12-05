@@ -25,6 +25,7 @@ try
 
 #include %A_LineFile%\..\BrivMaster\IC_BrivMaster_SharedFunctions.ahk
 #include %A_LineFile%\..\BrivMaster\IC_BrivMaster_Home.ahk
+#include %A_LineFile%\..\BrivMaster\IC_BrivMaster_RestAPI.ahk
 #include %A_LineFile%\..\BrivMaster\IC_BrivMaster_GUI.ahk
 #include %A_LineFile%\..\BrivMaster\IC_BrivMaster_Heroes.ahk
 #include %A_LineFile%\..\Lib\IC_BrivMaster_JSON.ahk
@@ -42,6 +43,8 @@ global g_IriBrivMaster_StartFunctions:={}
 global g_IriBrivMaster_StopFunctions:={}
 
 g_IriBrivMaster.Init()
+global g_RestAPI := New IC_BrivMaster_RestAPI_Class(g_IriBrivMaster, g_IBM_Settings.HasKey("IBM_REST_API_Port") ? g_IBM_Settings.IBM_REST_API_Port : 8123, g_IBM_Settings.HasKey("IBM_REST_API_Host") ? g_IBM_Settings.IBM_REST_API_Host : "127.0.0.1")
+g_RestAPI.Start()
 
 GuiControl, IBM_Home:MoveDraw, ModronTabControl, % "w" . g_TabControlWidth . " h" . g_TabControlHeight
 Gui, IBM_Home:Show, % "x" . g_IBM_Settings.HUB.IBM_HOME_X . " y" . g_IBM_Settings.HUB.IBM_HOME_Y . " w" . g_TabControlWidth+10 . " h" . g_TabControlHeight+g_TabControlStartHeight+6 . " NA", % "Briv Master Home"

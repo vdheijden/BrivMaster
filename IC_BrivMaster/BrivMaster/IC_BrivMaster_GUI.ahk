@@ -110,6 +110,8 @@
 		}
 		else
 			Gui, IBM_Home:Add, Text, xs+10 w188 vIBM_Stats_Current_Briv, SB / Haste stacks: - / -
+		Gui, IBM_Home:Add, Button, xs+10 yp+21 w75 h18 vIBM_Hank_Stats gIBM_Hank_Stats, Hank Stats
+		this.AddToolTip("IBM_Hank_Stats", "Show Hank and Tactics server stats")
 		GuiControlGet, lastItemPos, IBM_Home:Pos,IBM_Stats_Current_Briv ;Used for setting the next box
 		groupEnd:=lastItemPosY+lastItemPosH-46 ;The 48 hard coded for xm, +2 for spacing
 		GuiControl, IBM_Home:Move, IBM_Group_Run_Control, h%groupEnd%
@@ -1679,6 +1681,27 @@ IBM_LevelRow_Feats_Set()
 			}
 		}
 	}
+}
+
+IBM_Hank_Stats()
+{
+	if (g_SF.Memory.ReadGameStarted()!=1)
+	{
+		MsgBox, 48, Hank Stats, Start Idle Champions before reading live stats.
+		return
+	}
+	stats:=g_SF.Memory.ReadHankStats()
+	if (!IsObject(stats))
+	{
+		MsgBox, 48, Hank Stats, Unable to read live server stats.
+		return
+	}
+	output:=""
+	for statKey, statValue in stats
+		output.=statKey . ": " . statValue . "`n"
+	if (output=="")
+		output:="No Hank or Tactics stats found."
+	MsgBox, 64, Hank Stats, % RTrim(output,"`n")
 }
 
 IBM_Server_Check()

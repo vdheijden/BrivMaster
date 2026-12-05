@@ -362,6 +362,7 @@ Class IC_IriBrivMaster_Component
 		this.Stats.StartGems:=""
 
 		this.Stats.GHActive:=-1 ;-1=not set, 0=Seen only inactive, 1=Seen only active, 2=Seen both
+		this.Stats.Snapshot:={}
 
 		if (ComObjType(this.SharedRunData,"IID") or this.RefreshComObject())
 		{
@@ -588,6 +589,25 @@ Class IC_IriBrivMaster_Component
 					GuiControl, IBM_Home:,IBM_Stats_Gem_Hunter, % ghStatus
 					FormatTime, formattedDateTime,,% g_IBM_Settings["IBM_Format_Date_Display"]
 					GuiControl, IBM_Home:, IBM_Group_Stats_Timing,% "Run Timings (" . formattedDateTime . ")"
+
+					this.Stats.Snapshot:={ "bph": ROUND(bph, 2)
+						, "gph": ROUND(gph, 2)
+						, "total_runs": this.Stats.TotalRuns
+						, "total_time_s": ROUND(totalTime/1000, 2)
+						, "total_time_h": ROUND(totalTime/3600000, 2)
+						, "fail_runs": this.Stats.FailRuns
+						, "fail_time_s": ROUND(this.Stats.FailTotalTime/1000, 2)
+						, "total_gems": gemsTotal
+						, "gem_hunter": ghStatus
+						, "gem_bonus_percent": ROUND((gemBonus-1)*100, 1)
+						, "gpb": ROUND(rawGPB/gemMulti, 1)
+						, "bsc_reward_per_hour": ROUND(BSCIncomeDrops+BSCIncomeGems, 1)
+						, "total_reward_per_hour": ROUND(BSCIncomeDrops+BSCIncomeGems+BountyIncomeDrops+BountyIncomeGems, 1)
+						, "chests": { "silver": { "dropped": this.Chests.CurrentSilver - this.Stats.Chests.SilverStart + this.Chests.OpenedSilver - this.Chests.PurchasedSilver, "purchased": this.Chests.PurchasedSilver, "opened": this.Chests.OpenedSilver }
+							, "gold": { "dropped": this.Chests.CurrentGold - this.Stats.Chests.GoldStart + this.Chests.OpenedGold - this.Chests.PurchasedGold, "purchased": this.Chests.PurchasedGold, "opened": this.Chests.OpenedGold } }
+						, "run_timings": { "total": { "current": ROUND(totalDuration/1000, 2), "mean": ROUND((this.Stats.Total.TotalTime/this.Stats.Total.ValidRuns)/1000, 2), "fast": ROUND(this.Stats.Total.Fast/1000, 2), "slow": ROUND(this.Stats.Total.Slow/1000, 2) }
+							, "active": { "current": activeTime, "mean": this.Stats.Active.ValidRuns ? ROUND((this.Stats.Active.TotalTime/this.Stats.Active.ValidRuns)/1000, 2) : "-", "fast": this.Stats.Active.Fast != "" ? ROUND(this.Stats.Active.Fast/1000, 2) : "-", "slow": this.Stats.Active.Slow != "" ? ROUND(this.Stats.Active.Slow/1000, 2) : "-" }
+							, "wait": { "current": waitTime, "mean": this.Stats.Reset.ValidRuns ? ROUND((this.Stats.Reset.TotalTime/this.Stats.Reset.ValidRuns)/1000, 2) : "-", "fast": this.Stats.Reset.Fast != "" ? ROUND(this.Stats.Reset.Fast/1000, 2) : "-", "slow": this.Stats.Reset.Slow != "" ? ROUND(this.Stats.Reset.Slow/1000, 2) : "-" } } }
 				}
 			}
 		}
@@ -664,6 +684,32 @@ Class IC_IriBrivMaster_Component
 		GuiControl, IBM_Home:, IBM_Stats_Boss_Hits, % this.SharedRunData.BossesHitThisRun . " / " . this.SharedRunData.TotalBossesHit
 		GuiControl, IBM_Home:, IBM_Stats_Rollbacks, % this.SharedRunData.TotalRollBacks
 		GuiControl, IBM_Home:, IBM_Stats_Bad_Auto, % this.SharedRunData.BadAutoProgress
+	}
+
+	GetHomeStatsSnapshot()
+	{
+		snap := {}
+		if (IsObject(this.Stats.Snapshot))
+		{
+			for k, v in this.Stats.Snapshot
+				snap[k] := v
+		}
+		if (!snap.HasKey("bph"))
+			snap["bph"] := 0
+		if (!snap.HasKey("gph"))
+			snap["gph"] := 0
+
+		snap["sb_stacks"] := this.Stats.StacksSB != "" ? this.Stats.StacksSB : 0
+		snap["haste_stacks"] := this.Stats.StacksHaste != "" ? this.Stats.StacksHaste : 0
+		snap["area_time_s"] := this.Stats.PreviousZoneStartTime ? ROUND((A_TickCount - this.Stats.PreviousZoneStartTime)/1000, 1) : 0
+		snap["run_time_s"] := this.Stats.PreviousRunEndTime ? ROUND((A_TickCount - this.Stats.PreviousRunEndTime)/1000, 1) : 0
+		snap["stage"] := this.SharedRunData.LoopString
+		snap["last_close_reason"] := this.SharedRunData.LastCloseReason
+		snap["boss_hits_run"] := this.SharedRunData.BossesHitThisRun
+		snap["boss_hits_total"] := this.SharedRunData.TotalBossesHit
+		snap["rollbacks"] := this.SharedRunData.TotalRollBacks
+		snap["bad_auto_progress"] := this.SharedRunData.BadAutoProgress
+		return snap
 	}
 
 	StatsUpdateFastSlow(Stat,statTime) ;Helper for the slow/fast/total stat for each category
