@@ -1243,8 +1243,17 @@ class IC_BrivMaster_MemoryFunctions_Class
             {
                 index:=A_Index-1
                 statKey:=serverStats["key",index].Read()
-                if (InStr(statKey,"hank") OR InStr(statKey,"tactic"))
+                if (statKey!="")
                     stats[statKey]:=serverStats["value",index].Read()
+            }
+        }
+        if (foundAny)
+        {
+            dumpFile:=FileOpen(A_ScriptDir . "\ServerStatsDump.json", "w", "UTF-8")
+            if (dumpFile)
+            {
+                dumpFile.Write(AHK_JSON.Dump(stats,, "  "))
+                dumpFile.Close()
             }
         }
         return foundAny ? stats : ""
