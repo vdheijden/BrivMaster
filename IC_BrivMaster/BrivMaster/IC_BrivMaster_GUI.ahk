@@ -1696,12 +1696,7 @@ IBM_Hank_Stats()
 		MsgBox, 48, Hank Stats, Unable to read live server stats.
 		return
 	}
-	output:=""
-	for statKey, statValue in stats
-		output.=statKey . ": " . statValue . "`n"
-	if (output=="")
-		output:="No Hank or Tactics stats found."
-	MsgBox, 64, Hank Stats, % RTrim(output,"`n")
+	MsgBox, 64, Hank Stats, % "Stats dumped to:`n" . A_ScriptDir . "\ServerStatsDump.json`n" . A_ScriptDir . "\HeroEffectsDump.json"
 }
 
 IBM_Server_Check()

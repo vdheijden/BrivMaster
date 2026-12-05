@@ -1256,6 +1256,47 @@ class IC_BrivMaster_MemoryFunctions_Class
                 dumpFile.Close()
             }
         }
+
+        heroes:=this.GameManager.game.gameInstances[0].Controller.userData.HeroHandler.heroes
+        heroCount:=heroes.size.Read()
+        if (heroCount!="" AND heroCount>0 AND heroCount<500)
+        {
+            heroEffects:={}
+            Loop, %heroCount%
+            {
+                hIdx:=A_Index-1
+                hName:=heroes[hIdx].def.name.Read()
+                if (InStr(hName, "Hank"))
+                {
+                    effDict:=heroes[hIdx].effects.effectKeysByHashedKeyName
+                    effSize:=effDict.size.Read()
+                    if (effSize!="" AND effSize>0 AND effSize<500)
+                    {
+                        Loop, %effSize%
+                        {
+                            eIdx:=A_Index-1
+                            listSize:=effDict["value",eIdx].List.size.Read()
+                            if (listSize!="" AND listSize>0 AND listSize<50)
+                            {
+                                Loop, %listSize%
+                                {
+                                    lIdx:=A_Index-1
+                                    effKey:=effDict["value",eIdx].List[lIdx].parentEffectKeyHandler.def.Key.Read()
+                                    if (effKey!="")
+                                        heroEffects[effKey]:=effDict["value",eIdx].List[lIdx].parentEffectKeyHandler.activeEffectHandlers.size.Read()
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            effFile:=FileOpen(A_ScriptDir . "\HeroEffectsDump.json", "w", "UTF-8")
+            if (effFile)
+            {
+                effFile.Write(AHK_JSON.Dump(heroEffects,, "  "))
+                effFile.Close()
+            }
+        }
         return foundAny ? stats : ""
     }
 
