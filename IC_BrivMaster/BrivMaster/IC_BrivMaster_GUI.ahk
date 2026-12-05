@@ -1,4 +1,4 @@
-﻿class IC_IriBrivMaster_GUI
+class IC_IriBrivMaster_GUI
 {
 	static IBM_SYMBOL_ROUTE_JUMP:="▲" ;This file (only) has to be saved as a UTF-8-BOM file to make these symbols work
 	static IBM_SYMBOL_ROUTE_STACK:="≡"
@@ -110,8 +110,6 @@
 		}
 		else
 			Gui, IBM_Home:Add, Text, xs+10 w188 vIBM_Stats_Current_Briv, SB / Haste stacks: - / -
-		Gui, IBM_Home:Add, Button, xs+10 yp+21 w75 h18 vIBM_Hank_Stats gIBM_Hank_Stats, Hank Stats
-		this.AddToolTip("IBM_Hank_Stats", "Show Hank and Tactics server stats")
 		GuiControlGet, lastItemPos, IBM_Home:Pos,IBM_Stats_Current_Briv ;Used for setting the next box
 		groupEnd:=lastItemPosY+lastItemPosH-46 ;The 48 hard coded for xm, +2 for spacing
 		GuiControl, IBM_Home:Move, IBM_Group_Run_Control, h%groupEnd%
@@ -794,7 +792,7 @@
    		;++++++++++++++++++++++++++++++++++++++++++++++++
 		Gui, IBM_Home:Tab, Advanced
 		Gui, IBM_Home:Font, w700
-		Gui, IBM_Home:Add, Groupbox, Section xm+2 ym+48 w%groupWidth% h150 vIBM_Group_Advanced, Advanced
+		Gui, IBM_Home:Add, Groupbox, Section xm+2 ym+48 w%groupWidth% h180 vIBM_Group_Advanced, Advanced
 		Gui, IBM_Home:Font, w400
 		Gui, IBM_Home:Add, Text, xs+10 ys+20 h18 0x200, Casino timeout base:
 		Gui, IBM_Home:Add, Edit, +%editTextColour% w90 x+3 Number Limit9 vIBM_Timeout_Dynamic_Casino gIBM_Generic_Setting_Int
@@ -808,6 +806,8 @@
 		Gui, IBM_Home:Add, Text, xs+10 y+10 h18 0x200, Max online stack time:
 		Gui, IBM_Home:Add, Edit, +%editTextColour% w90 x+3 Number Limit9 vIBM_Timeout_Dynamic_Stacking gIBM_Generic_Setting_Int
 		this.AddToolTip("IBM_Timeout_Dynamic_Stacking", "Maximum online stack time before the run is restarted. This value is used in the same base unit as the runtime maxOnlineStackTime calculation.")
+		Gui, IBM_Home:Add, Button, xs+10 y+10 w75 h18 vIBM_Hank_Stats gIBM_Hank_Stats, Hank Stats
+		this.AddToolTip("IBM_Hank_Stats", "Show Hank and Tactics server stats")
 
 		;++++++++++++++++++++++++++++++++++++++++++++
 		;+++++++++++++++++LEVELS TAB+++++++++++++++++
