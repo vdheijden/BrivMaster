@@ -590,24 +590,28 @@ Class IC_IriBrivMaster_Component
 					FormatTime, formattedDateTime,,% g_IBM_Settings["IBM_Format_Date_Display"]
 					GuiControl, IBM_Home:, IBM_Group_Stats_Timing,% "Run Timings (" . formattedDateTime . ")"
 
-					this.Stats.Snapshot:={ "bph": ROUND(bph, 2)
-						, "gph": ROUND(gph, 2)
-						, "total_runs": this.Stats.TotalRuns
-						, "total_time_s": ROUND(totalTime/1000, 2)
-						, "total_time_h": ROUND(totalTime/3600000, 2)
-						, "fail_runs": this.Stats.FailRuns
-						, "fail_time_s": ROUND(this.Stats.FailTotalTime/1000, 2)
-						, "total_gems": gemsTotal
-						, "gem_hunter": ghStatus
-						, "gem_bonus_percent": ROUND((gemBonus-1)*100, 1)
-						, "gpb": ROUND(rawGPB/gemMulti, 1)
-						, "bsc_reward_per_hour": ROUND(BSCIncomeDrops+BSCIncomeGems, 1)
-						, "total_reward_per_hour": ROUND(BSCIncomeDrops+BSCIncomeGems+BountyIncomeDrops+BountyIncomeGems, 1)
-						, "chests": { "silver": { "dropped": this.Chests.CurrentSilver - this.Stats.Chests.SilverStart + this.Chests.OpenedSilver - this.Chests.PurchasedSilver, "purchased": this.Chests.PurchasedSilver, "opened": this.Chests.OpenedSilver }
-							, "gold": { "dropped": this.Chests.CurrentGold - this.Stats.Chests.GoldStart + this.Chests.OpenedGold - this.Chests.PurchasedGold, "purchased": this.Chests.PurchasedGold, "opened": this.Chests.OpenedGold } }
-						, "run_timings": { "total": { "current": ROUND(totalDuration/1000, 2), "mean": ROUND((this.Stats.Total.TotalTime/this.Stats.Total.ValidRuns)/1000, 2), "fast": ROUND(this.Stats.Total.Fast/1000, 2), "slow": ROUND(this.Stats.Total.Slow/1000, 2) }
-							, "active": { "current": activeTime, "mean": this.Stats.Active.ValidRuns ? ROUND((this.Stats.Active.TotalTime/this.Stats.Active.ValidRuns)/1000, 2) : "-", "fast": this.Stats.Active.Fast != "" ? ROUND(this.Stats.Active.Fast/1000, 2) : "-", "slow": this.Stats.Active.Slow != "" ? ROUND(this.Stats.Active.Slow/1000, 2) : "-" }
-							, "wait": { "current": waitTime, "mean": this.Stats.Reset.ValidRuns ? ROUND((this.Stats.Reset.TotalTime/this.Stats.Reset.ValidRuns)/1000, 2) : "-", "fast": this.Stats.Reset.Fast != "" ? ROUND(this.Stats.Reset.Fast/1000, 2) : "-", "slow": this.Stats.Reset.Slow != "" ? ROUND(this.Stats.Reset.Slow/1000, 2) : "-" } } }
+					snap:={}
+					snap.bph:=ROUND(bph, 2)
+					snap.gph:=ROUND(gph, 2)
+					snap.total_runs:=this.Stats.TotalRuns
+					snap.total_time_s:=ROUND(totalTime/1000, 2)
+					snap.total_time_h:=ROUND(totalTime/3600000, 2)
+					snap.fail_runs:=this.Stats.FailRuns
+					snap.fail_time_s:=ROUND(this.Stats.FailTotalTime/1000, 2)
+					snap.total_gems:=gemsTotal
+					snap.gem_hunter:=ghStatus
+					snap.gem_bonus_percent:=ROUND((gemBonus-1)*100, 1)
+					snap.gpb:=ROUND(rawGPB/gemMulti, 1)
+					snap.bsc_reward_per_hour:=ROUND(BSCIncomeDrops+BSCIncomeGems, 1)
+					snap.total_reward_per_hour:=ROUND(BSCIncomeDrops+BSCIncomeGems+BountyIncomeDrops+BountyIncomeGems, 1)
+					snap.chests:={}
+					snap.chests.silver:={"dropped": this.Chests.CurrentSilver - this.Stats.Chests.SilverStart + this.Chests.OpenedSilver - this.Chests.PurchasedSilver, "purchased": this.Chests.PurchasedSilver, "opened": this.Chests.OpenedSilver}
+					snap.chests.gold:={"dropped": this.Chests.CurrentGold - this.Stats.Chests.GoldStart + this.Chests.OpenedGold - this.Chests.PurchasedGold, "purchased": this.Chests.PurchasedGold, "opened": this.Chests.OpenedGold}
+					snap.run_timings:={}
+					snap.run_timings.total:={"current": ROUND(totalDuration/1000, 2), "mean": ROUND((this.Stats.Total.TotalTime/this.Stats.Total.ValidRuns)/1000, 2), "fast": ROUND(this.Stats.Total.Fast/1000, 2), "slow": ROUND(this.Stats.Total.Slow/1000, 2)}
+					snap.run_timings.active:={"current": activeTime, "mean": this.Stats.Active.ValidRuns ? ROUND((this.Stats.Active.TotalTime/this.Stats.Active.ValidRuns)/1000, 2) : "-", "fast": this.Stats.Active.Fast != "" ? ROUND(this.Stats.Active.Fast/1000, 2) : "-", "slow": this.Stats.Active.Slow != "" ? ROUND(this.Stats.Active.Slow/1000, 2) : "-"}
+					snap.run_timings.wait:={"current": waitTime, "mean": this.Stats.Reset.ValidRuns ? ROUND((this.Stats.Reset.TotalTime/this.Stats.Reset.ValidRuns)/1000, 2) : "-", "fast": this.Stats.Reset.Fast != "" ? ROUND(this.Stats.Reset.Fast/1000, 2) : "-", "slow": this.Stats.Reset.Slow != "" ? ROUND(this.Stats.Reset.Slow/1000, 2) : "-"}
+					this.Stats.Snapshot:=snap
 				}
 			}
 		}
