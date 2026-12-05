@@ -1229,19 +1229,25 @@ class IC_BrivMaster_MemoryFunctions_Class
 
     ReadHankStats()
     {
-        serverStats:=this.GameManager.game.gameInstances[0].Controller.userData.StatHandler.ServerStats
-        size:=serverStats.size.Read()
-        if (size=="" OR size<0 OR size>10000)
-            return ""
         stats:={}
-        Loop, %size%
+        sources:=[this.GameManager.game.gameInstances[0].Controller.userData.StatHandler.ServerStats
+            , this.GameManager.game.gameInstances[0].StatHandler.ServerStats]
+        foundAny:=false
+        for _, serverStats in sources
         {
-            index:=A_Index-1
-            statKey:=serverStats["key",index].Read()
-            if (InStr(statKey,"hank") OR InStr(statKey,"tactic"))
-                stats[statKey]:=serverStats["value",index].Read()
+            size:=serverStats.size.Read()
+            if (size=="" OR size<0 OR size>10000)
+                continue
+            foundAny:=true
+            Loop, %size%
+            {
+                index:=A_Index-1
+                statKey:=serverStats["key",index].Read()
+                if (InStr(statKey,"hank") OR InStr(statKey,"tactic"))
+                    stats[statKey]:=serverStats["value",index].Read()
+            }
         }
-        return stats
+        return foundAny ? stats : ""
     }
 
 	HeroHasFeatSavedInFormation(heroID:=58, featID:=2131, formationSlot:=1)
